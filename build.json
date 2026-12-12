@@ -1,4 +1,6 @@
 {"version":1,"steps":[
-{"copy":["HumanSuperMutantArmor - Main.ba2"]},
-{"compile":["HumanSuperMutantArmor.esp","Lunar - SMR - HSMArmor.esp"]}
+{"copy":["HumanSuperMutantArmor - Main.ba2","HSMArmor - SuperMutantRedux.esp","Lunar - HumanSuperMutantArmor.esp","fomod"]},
+{"compile":["HumanSuperMutantArmor.esp","Lunar - SMR - HSMArmor.esp"]},
+{"command":["zip","-q","-r","-X","-FS","${source}/release.zip","."]},
+{"fomod":true}
 ]}
