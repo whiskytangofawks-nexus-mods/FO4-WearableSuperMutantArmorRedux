@@ -85,7 +85,7 @@ jobs:
           file_id: ${{ env.file_id }}
           filename: ${{ env.zip }}
           display_name: ${{ env.name }}
-          description: "Wearable Super Mutant Armor Redux, with an installer for its patches. Each patch needs only its own mods, and the installer offers the patch that matches the mods you use."
+          description: ${{ env.description }}
           primary_mod_manager_download: ${{ env.primary }}
           version: ${{ env.version }}
           changelog: ${{ github.event.release.body }}
