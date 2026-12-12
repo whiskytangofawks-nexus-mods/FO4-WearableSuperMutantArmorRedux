@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+	<moduleName>Wearable Super Mutant Armor Redux</moduleName>
+	<requiredInstallFiles>
+		<file source="HumanSuperMutantArmor.esp" destination="HumanSuperMutantArmor.esp"/>
+		<file source="HumanSuperMutantArmor - Main.ba2" destination="HumanSuperMutantArmor - Main.ba2"/>
+	</requiredInstallFiles>
+	<installSteps order="Explicit">
+		<installStep name="Patches">
+			<optionalFileGroups order="Explicit">
+				<group name="Patches" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="Lunar Fallout Overhaul and Super Mutant Redux - No AWKCR">
+							<description>For Lunar Fallout Overhaul together with Super Mutant Redux - AWKCR Free V2. Use no other patch with it. Needs LunarFalloutOverhaul.esp, SuperMutantRedux.esp.</description>
+							<files>
+								<file source="Lunar - SMR - HSMArmor.esp" destination="Lunar - SMR - HSMArmor.esp"/>
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="NotUsable"/>
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="LunarFalloutOverhaul.esp" state="Active"/>
+												<fileDependency file="SuperMutantRedux.esp" state="Active"/>
+											</dependencies>
+											<type name="Recommended"/>
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Super Mutant Redux">
+							<description>For the original Super Mutant Redux, without Lunar Fallout Overhaul. Needs DLCRobot.esm, DLCCoast.esm, DLCNukaWorld.esm, SuperMutantRedux.esp.</description>
+							<files>
+								<file source="HSMArmor - SuperMutantRedux.esp" destination="HSMArmor - SuperMutantRedux.esp"/>
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="NotUsable"/>
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="DLCRobot.esm" state="Active"/>
+												<fileDependency file="DLCCoast.esm" state="Active"/>
+												<fileDependency file="DLCNukaWorld.esm" state="Active"/>
+												<fileDependency file="SuperMutantRedux.esp" state="Active"/>
+												<fileDependency file="LunarFalloutOverhaul.esp" state="Active"/>
+											</dependencies>
+											<type name="Optional"/>
+										</pattern>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="DLCRobot.esm" state="Active"/>
+												<fileDependency file="DLCCoast.esm" state="Active"/>
+												<fileDependency file="DLCNukaWorld.esm" state="Active"/>
+												<fileDependency file="SuperMutantRedux.esp" state="Active"/>
+											</dependencies>
+											<type name="Recommended"/>
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Lunar Fallout Overhaul">
+							<description>For Lunar Fallout Overhaul, without Super Mutant Redux.</description>
+							<files>
+								<file source="Lunar - HumanSuperMutantArmor.esp" destination="Lunar - HumanSuperMutantArmor.esp"/>
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="NotUsable"/>
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="LunarFalloutOverhaul.esp" state="Active"/>
+												<fileDependency file="SuperMutantRedux.esp" state="Active"/>
+											</dependencies>
+											<type name="Optional"/>
+										</pattern>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="LunarFalloutOverhaul.esp" state="Active"/>
+											</dependencies>
+											<type name="Recommended"/>
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+	</installSteps>
+</config>
